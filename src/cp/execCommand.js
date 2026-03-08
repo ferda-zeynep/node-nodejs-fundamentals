@@ -1,10 +1,17 @@
+import { spawn } from 'node:child_process';
+
 const execCommand = () => {
-  // Write your code here
-  // Take command from CLI argument
-  // Spawn child process
-  // Pipe child stdout/stderr to parent stdout/stderr
-  // Pass environment variables
-  // Exit with same code as child
+  const args = process.argv[2]; 
+  if (!args) return;
+
+  const [command, ...cmdArgs] = args.split(' ');
+
+  const child = spawn(command, cmdArgs, {
+    shell: true,
+    stdio: 'inherit' 
+  });
+
+  child.on('exit', (code) => process.exit(code));
 };
 
 execCommand();
